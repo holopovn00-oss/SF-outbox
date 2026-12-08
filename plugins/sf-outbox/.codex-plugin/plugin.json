@@ -1,6 +1,6 @@
 {
   "name": "sf-outbox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Подготовка и публикация учебного модуля SF или DSA по фактическим материалам уроков.",
   "skills": "./skills/",
   "interface": {

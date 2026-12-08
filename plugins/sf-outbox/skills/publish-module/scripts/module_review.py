@@ -106,9 +106,15 @@ def make_report(journal):
          "Комментарий к тесту", "Google Диск", "Данные на сайте"], rows,
     ))
     sections.append("<h2>Операции</h2>")
+    operation_rows = []
+    for event in journal["operations"]:
+        result = text(event["result"])
+        if event.get("sheet_row_url"):
+            result += "<br>" + link(event["sheet_row_url"], "Строка в базе уроков")
+        operation_rows.append([text(event["time"]), text(event["lesson"]), text(event["action"]), result])
     sections.append(table(
         ["Время", "Урок", "Действие", "Результат"],
-        [[text(event[key]) for key in ("time", "lesson", "action", "result")] for event in journal["operations"]],
+        operation_rows,
     ))
     return ('<!doctype html><html lang="ru"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
