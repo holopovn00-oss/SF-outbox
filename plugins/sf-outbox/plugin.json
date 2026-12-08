@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sf-outbox",
+  "version": "0.1.0",
+  "description": "Подготовка и публикация учебного модуля SF или DSA по фактическим материалам уроков.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SF outbox",
+        "shortDescription": "Материалы модулей SF и DSA",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": "Посмотри PDF в папке модуля и предложи SF или DSA. Покажи страницу и признак проекта."
+      }
+    }
+  }
+}
